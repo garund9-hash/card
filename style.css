@@ -1,0 +1,340 @@
+/* ─── 기본 리셋 & 폰트 ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Share+Tech+Mono&display=swap');
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #060412;
+  font-family: 'Noto Sans KR', sans-serif;
+  overflow: hidden;
+}
+
+/* ─── 레이더 배경 ─── */
+.radar-bg {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#radarCanvas {
+  opacity: 0.18;
+}
+
+/* ─── 카드 래퍼 ─── */
+.card-wrapper {
+  position: relative;
+  z-index: 1;
+  perspective: 1200px;
+}
+
+/* ─── 카드 본체 ─── */
+.card {
+  width: 360px;
+  background: linear-gradient(145deg, #0f0b24 0%, #0a0820 60%, #120b2e 100%);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 24px;
+  padding: 32px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow:
+    0 0 40px rgba(139, 92, 246, 0.14),
+    0 0 80px rgba(139, 92, 246, 0.07),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 카드 상단 광채 라인 */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a78bfa, transparent);
+}
+
+/* ─── 배지 ─── */
+.badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a78bfa;
+  background: rgba(167, 139, 250, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 20px;
+  padding: 4px 14px;
+  text-transform: uppercase;
+}
+
+/* ─── 아바타 ─── */
+.avatar-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 4px 0;
+}
+
+.avatar {
+  width: 160px;
+  height: 160px;
+  filter: drop-shadow(0 0 14px rgba(139,92,246,0.45));
+  animation: floatAvatar 4s ease-in-out infinite;
+}
+
+@keyframes floatAvatar {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.avatar-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 32px rgba(139,92,246,0.3);
+  pointer-events: none;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+/* ─── 이름 ─── */
+.name {
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 24px rgba(167,139,250,0.6);
+}
+
+/* ─── 직책 ─── */
+.job-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #a78bfa;
+  letter-spacing: 1px;
+}
+
+.job-icon {
+  font-size: 15px;
+  animation: pulse 2s ease-in-out infinite alternate;
+}
+
+.job-icon:first-child { animation-delay: 0s; }
+.job-icon:last-child  { animation-delay: 1s; }
+
+@keyframes pulse {
+  from { opacity: 0.5; transform: scale(0.9); }
+  to   { opacity: 1;   transform: scale(1.15); }
+}
+
+/* ─── 한 줄 소개 (타이핑) ─── */
+.bio {
+  font-size: 13px;
+  color: #c4b5fd;
+  text-align: center;
+  line-height: 1.7;
+  min-height: 44px;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.5px;
+}
+
+.bio::after {
+  content: '|';
+  animation: blink 0.7s step-end infinite;
+  color: #a78bfa;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ─── 구분선 ─── */
+.divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(167,139,250,0.4), transparent);
+}
+
+.divider-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 6px #a78bfa;
+}
+
+/* ─── 연락처 ─── */
+.contacts {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(167,139,250,0.05);
+  border: 1px solid rgba(167,139,250,0.15);
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ddd6fe;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+
+.contact-item:hover {
+  background: rgba(167,139,250,0.12);
+  border-color: rgba(167,139,250,0.5);
+  transform: translateX(4px);
+  color: #ffffff;
+}
+
+/* 링크드인 전용 스타일 */
+.contact-item.linkedin {
+  background: rgba(10, 102, 194, 0.08);
+  border-color: rgba(10, 102, 194, 0.25);
+}
+
+.contact-item.linkedin:hover {
+  background: rgba(10, 102, 194, 0.18);
+  border-color: rgba(10, 102, 194, 0.55);
+}
+
+.contact-item.linkedin .contact-icon {
+  background: rgba(10, 102, 194, 0.2);
+}
+
+.contact-item.linkedin .contact-icon svg {
+  color: #0a66c2;
+}
+
+.link-arrow {
+  margin-left: auto;
+  font-size: 15px;
+  color: #0a66c2;
+  opacity: 0.7;
+}
+
+.contact-item.linkedin:hover .link-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+/* 유튜브 버튼 */
+.contact-item.youtube {
+  background: rgba(255, 0, 0, 0.06);
+  border-color: rgba(255, 70, 70, 0.22);
+}
+
+.contact-item.youtube:hover {
+  background: rgba(255, 0, 0, 0.14);
+  border-color: rgba(255, 70, 70, 0.5);
+}
+
+.contact-item.youtube .contact-icon {
+  background: rgba(255, 0, 0, 0.15);
+}
+
+.contact-item.youtube .contact-icon svg {
+  color: #ff4444;
+}
+
+.yt-arrow {
+  margin-left: auto;
+  font-size: 15px;
+  color: #ff4444;
+  opacity: 0.7;
+}
+
+.contact-item.youtube:hover .yt-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.contact-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(167,139,250,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-icon svg {
+  width: 16px;
+  height: 16px;
+  color: #a78bfa;
+}
+
+/* ─── 상태 표시 ─── */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: #86efac;
+  letter-spacing: 2px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #86efac;
+  box-shadow: 0 0 8px #86efac;
+  animation: statusPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 4px #86efac; transform: scale(1); }
+  50%       { box-shadow: 0 0 14px #86efac; transform: scale(1.2); }
+}
+
+/* ─── 반응형 ─── */
+@media (max-width: 400px) {
+  .card { width: 320px; padding: 24px 20px; }
+  .name { font-size: 26px; }
+}
